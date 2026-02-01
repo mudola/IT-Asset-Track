@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICT Asset Management System | University</title>
+    <meta name="description" content="Centralized ICT Asset Inventory Management System for university resource management">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#1d4ed8",
+                        secondary: "#0ea5e9",
+                        success: "#10b981",
+                        warning: "#f59e0b",
+                        danger: "#ef4444",
+                        dark: "#1e293b",
+                        light: "#f8fafc"
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '88': '22rem',
+                        '128': '32rem'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .sidebar-transition {
+            transition: all 0.3s ease-in-out;
+        }
+        .table-row-hover:hover {
+            background-color: #f1f5f9;
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50 font-sans">
+    <!-- Navigation Sidebar -->
+    <div class="flex">
+        <aside class="w-64 bg-dark text-white min-h-screen sidebar-transition">
+            <div class="p-6">
+                <div class="flex items-center space-x-3 mb-8">
+                    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-server text-white text-lg"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold">ICT Asset System</h1>
+                        <p class="text-gray-400 text-sm">University Management</p>
+                    </div>
+                </div>
+
+                <div class="mb-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider">Main Menu</h2>
+                    </div>
+                    <nav class="space-y-2">
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg bg-primary text-white">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white">
+                            <i class="fas fa-laptop"></i>
+                            <span>Asset Management</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white">
+                            <i class="fas fa-building"></i>
+                            <span>Locations</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white">
+                            <i class="fas fa-users"></i>
+                            <span>User Management</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>Asset Transfer</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white">
+                            <i class="fas fa-chart-bar"></i>
+                            <span>Reports</span>
+                        </a>
+                        <a href="#" class="flex items-center space-x-3 p-3 rounded-lg hover:bg-gray-800 text-gray-300 hover:text-white">
+                            <i class="fas fa-cog"></i>
+                            <span>System Settings</span>
+                        </a>
+                    </nav>
+                </div>
+
+                <div class="mb-6">
+                    <h2 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Organizational Hierarchy</h2>
+                    <div class="space-y-2">
+                        <div class="flex items-center space-x-3 p-2 rounded hover:bg-gray-800">
+                            <i class="fas fa-hospital text-secondary"></i>
+                            <span>University Health Services</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-2 rounded hover:bg-gray-800">
+                            <i class="fas fa-home text-success"></i>
+                            <span>Students Welfare Authority</span>
+                        </div>
+                        <div class="flex items-center space-x-3 p-2 rounded hover:bg-gray-800">
+                            <i class="fas fa-university text-warning"></i>
+                            <span>Confucius Institute</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6">
+            <!-- Header -->
+            <header class="mb-8">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-2xl font-bold text-dark">ICT Asset Inventory Management System</h1>
+                        <p class="text-gray-600">Enhancing accountability, efficiency, and security in university ICT resource management</p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <div class="relative">
+                            <input type="text" placeholder="Search assets..." class="pl-10 pr-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                            <i class="fas fa-search absolute left-3 top-3 text-gray-400"></i>
+                        </div>
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center text-white">
+                                <span class="font-semibold">AD</span>
+                            </div>
+                            <div>
+                                <p class="font-medium">ICT Administrator</p>
+                                <p class="text-sm text-gray-500">Full System Access</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Total Assets</p>
+                            <p class="text-3xl font-bold text-dark">1,247</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-laptop text-primary text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-success text-sm font-medium"><i class="fas fa-arrow-up"></i> 12% this month</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Unassigned Assets</p>
+                            <p class="text-3xl font-bold text-dark">48</p>
+                        </div>
+                        <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-exclamation-triangle text-warning text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-danger text-sm font-medium"><i class="fas fa-arrow-down"></i> 8% this month</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Faulty Assets</p>
+                            <p class="text-3xl font-bold text-dark">23</p>
+                        </div>
+                        <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-times-circle text-danger text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-gray-500 text-sm font-medium">Require attention</span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl p-6 card-shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Active Locations</p>
+                            <p class="text-3xl font-bold text-dark">156</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i class="fas fa-map-marker-alt text-success text-xl"></i>
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <span class="text-success text-sm font-medium"><i class="fas fa-arrow-up"></i> 5% this month</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Asset Management Section -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl card-shadow mb-6">
+                        <div class="p-6 border-b">
+                            <div class="flex justify-between items-center">
+                                <h2 class="text-xl font-bold text-dark">Asset Management</h2>
+                                <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition">
+                                    <i class="fas fa-plus mr-2"></i>Add New Asset
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="bg-gray-50">
+                                            <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Asset ID</th>
+                                            <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Type</th>
+                                            <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Serial No.</th>
+                                            <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Location</th>
+                                            <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Status</th>
+                                            <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b table-row-hover">
+                                            <td class="py-3 px-4">ICT-2024-001</td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center">
+                                                    <i class="fas fa-laptop mr-2 text-primary"></i>
+                                                    <span>Laptop</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4 font-mono">SN78901234</td>
+                                            <td class="py-3 px-4">UHS - Staff Clinic</td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-success">Active</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex space-x-2">
+                                                    <button class="text-primary hover:text-blue-700">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="text-secondary hover:text-cyan-600">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="text-danger hover:text-red-600">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b table-row-hover">
+                                            <td class="py-3 px-4">ICT-2024-002</td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center">
+                                                    <i class="fas fa-print mr-2 text-secondary"></i>
+                                                    <span>Printer</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4 font-mono">SN56789012</td>
+                                            <td class="py-3 px-4">SWA - LSHR Hall A</td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-yellow-100 text-warning">Maintenance</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex space-x-2">
+                                                    <button class="text-primary hover:text-blue-700">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="text-secondary hover:text-cyan-600">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="text-danger hover:text-red-600">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b table-row-hover">
+                                            <td class="py-3 px-4">ICT-2024-003</td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center">
+                                                    <i class="fas fa-desktop mr-2 text-dark"></i>
+                                                    <span>Desktop</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4 font-mono">SN34567890</td>
+                                            <td class="py-3 px-4">Confucius Institute</td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-red-100 text-danger">Faulty</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex space-x-2">
+                                                    <button class="text-primary hover:text-blue-700">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="text-secondary hover:text-cyan-600">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="text-danger hover:text-red-600">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="border-b table-row-hover">
+                                            <td class="py-3 px-4">ICT-2024-004</td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center">
+                                                    <i class="fas fa-phone mr-2 text-success"></i>
+                                                    <span>VOIP Phone</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4 font-mono">SN12345678</td>
+                                            <td class="py-3 px-4">UHS - Laboratory</td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-green-100 text-success">Active</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex space-x-2">
+                                                    <button class="text-primary hover:text-blue-700">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="text-secondary hover:text-cyan-600">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="text-danger hover:text-red-600">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        <tr class="table-row-hover">
+                                            <td class="py-3 px-4">ICT-2024-005</td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex items-center">
+                                                    <i class="fas fa-tv mr-2 text-warning"></i>
+                                                    <span>Monitor</span>
+                                                </div>
+                                            </td>
+                                            <td class="py-3 px-4 font-mono">SN90123456</td>
+                                            <td class="py-3 px-4">SWA - USHR Admin</td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-600">Unassigned</span>
+                                            </td>
+                                            <td class="py-3 px-4">
+                                                <div class="flex space-x-2">
+                                                    <button class="text-primary hover:text-blue-700">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button class="text-secondary hover:text-cyan-600">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="text-danger hover:text-red-600">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Computer Specifications Section -->
+                    <div class="bg-white rounded-xl card-shadow">
+                        <div class="p-6 border-b">
+                            <h2 class="text-xl font-bold text-dark">Computer Specifications Management</h2>
+                            <p class="text-gray-600 text-sm mt-1">Track RAM, storage type, and capacity for all computers</p>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                                <div class="border rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h3 class="font-medium text-dark">RAM Size</h3>
+                                        <i class="fas fa-memory text-primary"></i>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between">
+                                            <span class="text-sm text-gray-600">8GB</span>
+                                            <span class="text-sm font-medium">45%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-primary h-2 rounded-full" style="width: 45%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="border rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h3 class="font-medium text-dark">Storage Type</h3>
+                                        <i class="fas fa-hdd text-secondary"></i>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between">
+                                            <span class="text-sm text-gray-600">SSD</span>
+                                            <span class="text-sm font-medium">68%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-secondary h-2 rounded-full" style="width: 68%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="border rounded-lg p-4">
+                                    <div class="flex items-center justify-between mb-2">
+                                        <h3 class="font-medium text-dark">Performance</h3>
+                                        <i class="fas fa-tachometer-alt text-success"></i>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="flex justify-between">
+                                            <span class="text-sm text-gray-600">Below Threshold</span>
+                                            <span class="text-sm font-medium">12%</span>
+                                        </div>
+                                        <div class="w-full bg-gray-200 rounded-full h-2">
+                                            <div class="bg-danger h-2 rounded-full" style="width: 12%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="bg-gray-50">
+                                            <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Computer ID</th>
+                                            <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">RAM</th>
+                                            <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Storage Type</th>
+                                            <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Capacity</th>
+                                            <th class="py-3 px-4 text-left text-sm font-medium text-gray-700">Last Upgrade</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b table-row-hover">
+                                            <td class="py-3 px-4">COMP-001</td>
+                                            <td class="py-3 px-4">16GB DDR4</td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">NVMe</span>
+                                            </td>
+                                            <td class="py-3 px-4">512GB</td>
+                                            <td class="py-3 px-4 text-sm text-gray-600">2024-01-15</td>
+                                        </tr>
+                                        <tr class="border-b table-row-hover">
+                                            <td class="py-3 px-4">COMP-002</td>
+                                            <td class="py-3 px-4">8GB DDR4</td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded">SSD</span>
+                                            </td>
+                                            <td class="py-3 px-4">256GB</td>
+                                            <td class="py-3 px-4 text-sm text-gray-600">2023-11-30</td>
+                                        </tr>
+                                        <tr class="table-row-hover">
+                                            <td class="py-3 px-4">COMP-003</td>
+                                            <td class="py-3 px-4">4GB DDR3</td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-2 py-1 bg-yellow-100 text-yellow-800 text-xs rounded">HDD</span>
+                                            </td>
+                                            <td class="py-3 px-4">1TB</td>
+                                            <td class="py-3 px-4 text-sm text-gray-600">2022-08-20</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Sidebar -->
+                <div class="space-y-6">
+                    <!-- Asset Transfer Section -->
+                    <div class="bg-white rounded-xl card-shadow">
+                        <div class="p-6 border-b">
+                            <h2 class="text-xl font-bold text-dark">Asset Transfer</h2>
+                            <p class="text-gray-600 text-sm mt-1">Track movement across locations</p>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="space-y-4">
+                                <div class="border rounded-lg p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <h3 class="font-medium text-dark">ICT-2024-001</h3>
+                                            <p class="text-sm text-gray-600">Laptop</p>
+                                        </div>
+                                        <span class="px-2 py-1 bg-purple-100 text-purple-800 text-xs rounded">Transfer</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <div>
+                                            <p class="text-gray-500">From: UHS Clinic</p>
+                                            <p class="text-gray-500">To: SWA Admin</p>
+                                        </div>
+                                        <span class="text-gray-600">Today</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="border rounded-lg p-4">
+                                    <div class="flex justify-between items-start mb-2">
+                                        <div>
+                                            <h3 class="font-medium text-dark">ICT-2024-003</h3>
+                                            <p class="text-sm text-gray-600">Desktop</p>
+                                        </div>
+                                        <span class="px-2 py-1 bg-blue-100 text-blue-800 text-xs rounded">Repair</span>
+                                    </div>
+                                    <div class="flex items-center justify-between text-sm">
+                                        <div>
+                                            <p class="text-gray-500">From: Confucius Institute</p>
+                                            <p class="text-gray-500">To: ICT Workshop</p>
+                                        </div>
+                                        <span class="text-gray-600">2 days ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="w-full mt-4 border-2 border-dashed border-gray-300 rounded-lg py-3 text-gray-500 hover:text-primary hover:border-primary transition">
+                                <i class="fas fa-exchange-alt mr-2"></i>Initiate New Transfer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Organizational Hierarchy -->
+                    <div class="bg-white rounded-xl card-shadow">
+                        <div class="p-6 border-b">
+                            <h2 class="text-xl font-bold text-dark">Organizational Hierarchy</h2>
+                            <p class="text-gray-600 text-sm mt-1">University structure for data segmentation</p>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="space-y-3">
+                                <div class="border-l-4 border-primary pl-4 py-2">
+                                    <h3 class="font-medium text-dark">University Health Services (UHS)</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Staff Clinic, Student Clinic, Laboratory, ICEC, Gender Desk</p>
+                                </div>
+                                
+                                <div class="border-l-4 border-success pl-4 py-2">
+                                    <h3 class="font-medium text-dark">Students Welfare Authority (SWA)</h3>
+                                    <div class="ml-4 mt-2 space-y-2">
+                                        <div>
+                                            <h4 class="text-sm font-medium text-gray-700">Lower State House Road (LSHR)</h4>
+                                            <p class="text-xs text-gray-600">Halls A, B, C and departments</p>
+                                        </div>
+                                        <div>
+                                            <h4 class="text-sm font-medium text-gray-700">Upper State House Road (USHR)</h4>
+                                            <p class="text-xs text-gray-600">Halls D, E, F and departments</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="border-l-4 border-warning pl-4 py-2">
+                                    <h3 class="font-medium text-dark">Confucius Institute</h3>
+                                    <p class="text-sm text-gray-600 mt-1">Internal departments and units</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="bg-white rounded-xl card-shadow">
+                        <div class="p-6 border-b">
+                            <h2 class="text-xl font-bold text-dark">Quick Actions</h2>
+                        </div>
+                        
+                        <div class="p-6">
+                            <div class="grid grid-cols-2 gap-3">
+                                <button class="flex flex-col items-center justify-center p-4 border rounded-lg hover:bg-gray-50 transition">
+                                    <i class="fas fa-file-export text-primary text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Export Report</span>
+                                </button>
+                                <button class="flex flex-col items-center justify-center p-4 border rounded-lg hover:bg-gray-50 transition">
+                                    <i class="fas fa-user-plus text-success text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Add User</span>
+                                </button>
+                                <button class="flex flex-col items-center justify-center p-4 border rounded-lg hover:bg-gray-50 transition">
+                                    <i class="fas fa-chart-pie text-secondary text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Analytics</span>
+                                </button>
+                                <button class="flex flex-col items-center justify-center p-4 border rounded-lg hover:bg-gray-50 transition">
+                                    <i class="fas fa-bell text-warning text-xl mb-2"></i>
+                                    <span class="text-sm font-medium">Alerts</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-8 mt-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-lg font-bold mb-4">ICT Asset Management</h3>
+                    <p class="text-gray-400 text-sm">Centralized system for university ICT resource management, enhancing accountability and efficiency.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">System Features</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><i class="fas fa-check text-success mr-2"></i>Asset Registration</li>
+                        <li><i class="fas fa-check text-success mr-2"></i>Location Management</li>
+                        <li><i class="fas fa-check text-success mr-2"></i>Transfer Tracking</li>
+                        <li><i class="fas fa-check text-success mr-2"></i>Audit Reports</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">User Roles</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><i class="fas fa-user-shield text-primary mr-2"></i>ICT Administrator</li>
+                        <li><i class="fas fa-user-cog text-secondary mr-2"></i>ICT Support Staff</li>
+                        <li><i class="fas fa-user-check text-success mr-2"></i>Internal Auditor</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><i class="fas fa-envelope mr-2"></i>ict-assets@university.edu</li>
+                        <li><i class="fas fa-phone mr-2"></i>+254 700 000 000</li>
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>University Main Campus</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-6 text-center text-gray-500 text-sm">
+                <p>© 2024 University ICT Asset Management System. All rights reserved. | Version 1.0</p>
+                <p class="mt-2">Technology Stack: Flask (Python), MySQL, HTML/CSS, Jinja Templates</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Define system data
+        const systemData = {
+            "areas": [
+                {
+                    "id": 1,
+                    "name": "University Health Services (UHS)",
+                    "description": "Covering Staff Clinic, Student Clinic, Laboratory, ICEC, Gender Desk",
+                    "color": "primary"
+                },
+                {
+                    "id": 2,
+                    "name": "Students Welfare Authority (SWA)",
+                    "description": "Lower State House Road (LSHR) and Upper State House Road (USHR)",
+                    "color": "success"
+                },
+                {
+                    "id": 3,
+                    "name": "Confucius Institute",
+                    "description": "Internal departments and units",
+                    "color": "warning"
+                }
+            ],
+            "assetTypes": [
+                { "id": 1, "name": "Computer", "icon": "fa-laptop" },
+                { "id": 2, "name": "Printer", "icon": "fa-print" },
+                { "id": 3, "name": "VOIP Phone", "icon": "fa-phone" },
+                { "id": 4, "name": "Monitor", "icon": "fa-tv" },
+                { "id": 5, "name": "Peripheral", "icon": "fa-keyboard" }
+            ],
+            "statusTypes": [
+                { "id": 1, "name": "Active", "color": "success" },
+                { "id": 2, "name": "Maintenance", "color": "warning" },
+                { "id": 3, "name": "Faulty", "color": "danger" },
+                { "id": 4, "name": "Unassigned", "color": "gray" },
+                { "id": 5, "name": "Retired", "color": "dark" }
+            ],
+            "userRoles": [
+                { "id": 1, "name": "ICT Administrator", "access": "Full system access across all Areas" },
+                { "id": 2, "name": "ICT Support Staff", "access": "Restricted to assigned Area or Division" },
+                { "id": 3, "name": "Internal Auditor", "access": "Read-only access to reports and records" }
+            ]
+        };
+
+        // Navigation handling
+        document.addEventListener("DOMContentLoaded", function() {
+            // Prevent default anchor behavior
+            const anchors = document.querySelectorAll("a");
+            anchors.forEach(anchor => {
+                anchor.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute("href");
+                    if (href && href !== "#") {
+                        console.log("Navigating to:", href);
+                        // In a real application, this would trigger page navigation
+                        alert("Navigation to " + href + " would occur in a real application");
+                    }
+                });
+            });
+
+            // Button click handlers
+            const buttons = document.querySelectorAll("button");
+            buttons.forEach(button => {
+                button.addEventListener("click", function(e) {
+                    const text = this.textContent.trim();
+                    if (text.includes("Add New Asset")) {
+                        showAddAssetModal();
+                    } else if (text.includes("Initiate New Transfer")) {
+                        showTransferModal();
+                    } else if (text.includes("Export Report")) {
+                        exportReport();
+                    }
+                });
+            });
+
+            // Search functionality
+            const searchInput = document.querySelector("input[placeholder='Search assets...']");
+            if (searchInput) {
+                searchInput.addEventListener("keyup", function(e) {
+                    if (e.key === "Enter") {
+                        performSearch(this.value);
+                    }
+                });
+            }
+        });
+
+        // Modal functions
+        function showAddAssetModal() {
+            alert("Add New Asset modal would open here\n\nFeatures:\n- Asset registration form\n- Unique serial number validation\n- Category selection\n- Location assignment\n- Specification capture");
+        }
+
+        function showTransferModal() {
+            alert("Asset Transfer modal would open here\n\nFeatures:\n- Select asset to transfer\n- Choose source and destination\n- Assign custodian\n- Add transfer notes\n- Track movement history");
+        }
+
+        function performSearch(query) {
+            console.log("Searching for:", query);
+            alert("Search results for: " + query + "\n\nThis would filter assets in the table based on your search criteria.");
+        }
+
+        function exportReport() {
+            alert("Exporting report...\n\nAvailable report types:\n1. Assets by hall/department/unit\n2. Unassigned or idle assets\n3. Faulty and obsolete assets\n4. Computers below performance thresholds\n5. Asset movement history");
+        }
+
+        // Status badge generator
+        function getStatusBadge(status) {
+            const statusMap = {
+                "Active": { "class": "bg-green-100 text-success", "icon": "fa-check-circle" },
+                "Maintenance": { "class": "bg-yellow-100 text-warning", "icon": "fa-tools" },
+                "Faulty": { "class": "bg-red-100 text-danger", "icon": "fa-exclamation-circle" },
+                "Unassigned": { "class": "bg-gray-100 text-gray-600", "icon": "fa-question-circle" }
+            };
+            
+            return statusMap[status] || { "class": "bg-gray-100 text-gray-600", "icon": "fa-circle" };
+        }
+
+        // Asset type icon mapper
+        function getAssetIcon(type) {
+            const iconMap = {
+                "Laptop": "fa-laptop",
+                "Printer": "fa-print",
+                "Desktop": "fa-desktop",
+                "VOIP Phone": "fa-phone",
+                "Monitor": "fa-tv",
+                "Peripheral": "fa-keyboard"
+            };
+            
+            return iconMap[type] || "fa-box";
+        }
+    </script>
+</body>
+</html>
